@@ -64,9 +64,70 @@ The translation unit in App2's de-DE XLF that is being ignored:
 4. Observe the label of the `PTE_A External Item No.` field — it reads **`Externe Artikelnr.`** instead of **`Endkundenartikelnr.`**.
 5. Switch the user language back to **English (en-US)** — the label correctly reads **`Endcustomer Item No.`**.
 
+## Workaround example — page-level caption override
+
+A second field, `PTE_A External Item No. 2`, is included to test the workaround mentioned in [microsoft/AL#5429](https://github.com/microsoft/AL/issues/5429): overriding the caption in the **page extension** instead of (or in addition to) the table extension.
+
+App2 modifies both levels for this field:
+
+```al
+// Table extension — same bug case as field 1
+modify("PTE_A External Item No. 2")
+{
+    Caption = 'Wholesale No.';
+}
+```
+
+```al
+// Page extension — workaround: caption override on the page control
+modify("PTE_A External Item No. 2")
+{
+    Caption = 'Wholesale No.';
+    Importance = Promoted;
+}
+```
+
+App2's de-DE XLF contains a translation entry for each level: `Großhandelnr.`
+
+| Level | Trans-unit note | Expected de-DE |
+|-------|----------------|---------------|
+| Table `Change` | `TableExtension PTE_B Item Ext. App2 - Change PTE_A External Item No. 2 - Property Caption` | `Großhandelnr.` — *may still be ignored (bug)* |
+| Page `Change` | `PageExtension PTE_B Item Card Ext. App2 - Change PTE_A External Item No. 2 - Property Caption` | `Großhandelnr.` — *expected to work (workaround)* |
+
+**Expected outcome on Item Card (de-DE):**
+
+| Field | en-US caption | de-DE expected | Bug/Workaround |
+|-------|--------------|---------------|---------------|
+| `PTE_A External Item No.` | `Endcustomer Item No.` | `Endkundenartikelnr.` | ❌ bug — shows `Externe Artikelnr.` |
+| `PTE_A External Item No. 2` | `Wholesale No.` | `Großhandelnr.` | ✅ workaround — page caption override should win |
+
 ## Control cases (working correctly)
 
 - The base field `"No."` modified by App2 shows `Artikelnr.` in de-DE ✅
 - App2's own field `PTE_B Description 3` shows `Beschreibung 3` in de-DE ✅
 
 The bug is isolated to **`modify()` on a field introduced by a different extension app**, where only the translation of the defining app is applied, not the translation of the modifying app.
+
+## Additional information
+
+### Related GitHub issue: [microsoft/AL#5429 — Modify Caption in TableExtension](https://github.com/microsoft/AL/issues/5429)
+
+This issue was first reported in November 2019 and is still open (labeled **bug**). Key findings from the thread:
+
+- Microsoft confirmed a fix was shipped in **BC 15.2**, but the issue **resurfaced in 17.2** and apparently again in later versions.
+- A comment from **October 2025** by [@stephanweidmann](https://github.com/stephanweidmann) explicitly describes the gap relevant to this repo:
+  > *"If there is App A (not the base app) and you try modifying the field caption in a table extension in App B, the modified caption is not shown."*
+  This is exactly the scenario reproduced here.
+- Microsoft explained the root cause: a `Caption = 'text'` property (without `CaptionML`) is treated as **en-US only**. When the user's active language is something other than en-US, BC's translation precedence rules cause the translation from the **defining app** (App1/de-DE) to win over the plain en-US caption string set in the **modifying app** (App2). This is why the bug only manifests for non-en-US languages.
+- Microsoft stated the behaviour is *"as intended"*, but acknowledged it is not intuitive and committed to documenting the precedence rules.
+
+### Known workarounds
+
+1. **Override `Caption` in a page extension** — adding a `modify()` on the page field control in App2's page extension with the desired caption is reported to work in some cases.
+2. **Use `CaptionML`** — explicitly specifying all required language codes in `CaptionML` bypasses the fallback/precedence logic, e.g.:
+   ```al
+   modify("PTE_A External Item No.")
+   {
+       CaptionML = ENU = 'Endcustomer Item No.', DEU = 'Endkundenartikelnr.';
+   }
+   ```

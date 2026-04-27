@@ -9,11 +9,23 @@
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension PTE_A Item Card Ext. App1 - Control PTE_A External Item No. - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 882348987 - Control 404614894 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Specifies the second external item number.</source>
+          <target state="translated">Gibt die zweite externe Artikelnummer an.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension PTE_A Item Card Ext. App1 - Control PTE_A External Item No. 2 - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1915663511 - Field 200884220 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>External Item No.</source>
           <target state="translated">Externe Artikelnr.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension PTE_A Item Ext. App1 - Field PTE_A External Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1915663511 - Field 404614894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>External Item No. 2</source>
+          <target state="translated">Externe Artikelnr. 2</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension PTE_A Item Ext. App1 - Field PTE_A External Item No. 2 - Property Caption</note>
         </trans-unit>
       </group>
     </body>

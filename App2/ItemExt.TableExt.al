@@ -15,5 +15,9 @@ tableextension 50200 "PTE_B Item Ext. App2" extends Item
         {
             Caption = 'Endcustomer Item No.';
         }
+        modify("PTE_A External Item No. 2")
+        {
+            Caption = 'Wholesale No.';
+        }
     }
 }

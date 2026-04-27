@@ -1,32 +1,44 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
-  <file datatype="xml" source-language="en-US" target-language="de-DE" original="msdyn365bc-modify-caption-test-2">
+  <file datatype="xml" source-language="en-US" target-language="de-DE" original="msdyn365bc-modify-caption-test-2.g.xlf">
     <body>
       <group id="body">
         <trans-unit id="PageExtension 3047560603 - Control 3931994307 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
           <source>Specifies the third description (defined in App2).</source>
           <target state="translated">Gibt die dritte Beschreibung an (definiert in App2).</target>
-          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension PTE_B Item Card Ext. App2 - Control PTE_B Description 3 - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3047560603 - Change 404614894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1434786627">
+          <source>Wholesale No.</source>
+          <target state="translated" state-qualifier="exact-match">Großhandelnr.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension PTE_B Item Card Ext. App2 - Change PTE_A External Item No. 2 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3449372415 - Field 3931994307 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Description 3</source>
           <target state="translated">Beschreibung 3</target>
-          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension PTE_B Item Ext. App2 - Field PTE_B Description 3 - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3449372415 - Change 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Article No.</source>
           <target state="translated">Artikelnr.</target>
-          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension PTE_B Item Ext. App2 - Change No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 3449372415 - Change 200884220 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
           <source>Endcustomer Item No.</source>
           <target state="translated">Endkundenartikelnr.</target>
           <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
-          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension PTE_B Item Ext. App2 - Change PTE_A External Item No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 3449372415 - Change 404614894 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3276313895">
+          <source>Wholesale No.</source>
+          <target state="translated">Großhandelnr.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension PTE_B Item Ext. App2 - Change PTE_A External Item No. 2 - Property Caption</note>
         </trans-unit>
       </group>
     </body>
